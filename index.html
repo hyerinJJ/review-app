@@ -517,7 +517,7 @@ $('finish').onclick=async()=>{
 // 말투 바꾸기: 같은 대화로 리뷰를 다시 정리해요
 for(const b of $('tone').querySelectorAll('button')) b.onclick=async()=>{
   if(b.getAttribute('aria-pressed')==='true')return;
-  const btns=[...$('tone').querySelectorAll('button')];btns.forEach(x=>x.disabled=true);
+  const btns=[...$('tone').querySelectorAll('button')];btns.forEach(x=>x.disabled=true);$('submit').disabled=true;/* 말투를 바꾸는 동안 등록 막기 */
   const prev=st.tone||'basic';st.tone=b.dataset.tone;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
   const before=$('r-body').value;$('r-body').value='말투를 바꾸고 있어요…';
   let r=null;try{r=await api('summary');}catch(e){r=null;}
